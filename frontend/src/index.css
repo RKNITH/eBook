@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@theme {
+    --font-display: "Playfair Display", Georgia, serif;
+    --font-body: "Source Serif 4", Georgia, serif;
+    --font-sans: "DM Sans", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+
+    --color-ink-50: #f7f4f0;
+    --color-ink-900: #1a130d;
+    --color-parchment-100: #fdf8ee;
+    --color-leaf-500: #4a7a5a;
+
+    --animate-fade-in: fadeIn 0.4s ease forwards;
+    --animate-slide-up: slideUp 0.4s ease forwards;
+    --animate-shimmer: shimmer 1.8s infinite;
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes shimmer {
+        0% {
+            background-position: -400px 0;
+        }
+
+        100% {
+            background-position: 400px 0;
+        }
+    }
+}
+
+
+
+@layer base {
+    :root {
+        --bg-primary: #fefcf8;
+        --bg-secondary: #fdf8ee;
+        --bg-card: #ffffff;
+        --text-primary: #1a130d;
+        --text-secondary: #503b25;
+        --text-muted: #8c6d42;
+        --border: #d9ccb7;
+        --accent: #4a7a5a;
+        --accent-light: #e8f2ec;
+    }
+
+    .dark {
+        --bg-primary: #0f0d0a;
+        --bg-secondary: #1a150f;
+        --bg-card: #221a13;
+        --text-primary: #f7f4f0;
+        --text-secondary: #c4ae8e;
+        --text-muted: #8c6d42;
+        --border: #32251a;
+        --accent: #5a8a6a;
+        --accent-light: #1a2e20;
+    }
+
+    .sepia-mode {
+        --bg-primary: #f4ede0;
+        --bg-secondary: #ede4d2;
+        --bg-card: #f9f4eb;
+        --text-primary: #2c1f0e;
+        --text-secondary: #5a3e28;
+        --text-muted: #8a6040;
+        --border: #c9b898;
+        --accent: #8a5a30;
+        --accent-light: #f0e4d0;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: 'DM Sans', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    ::selection {
+        background: rgba(74, 122, 90, 0.3);
+        color: var(--text-primary);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--bg-secondary);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--text-muted);
+    }
+}
+
+@layer components {
+    .card {
+        @apply rounded-2xl border transition-all duration-200;
+        background: var(--bg-card);
+        border-color: var(--border);
+    }
+
+    .btn-primary {
+        @apply px-5 py-2.5 rounded-xl font-sans font-medium text-sm transition-all duration-200 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed;
+        background: var(--accent);
+        color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+        filter: brightness(1.1);
+        transform: translateY(-1px);
+    }
+
+    .btn-primary:active:not(:disabled) {
+        transform: translateY(0);
+    }
+
+    .btn-ghost {
+        @apply px-5 py-2.5 rounded-xl font-sans font-medium text-sm transition-all duration-200 flex items-center gap-2;
+        color: var(--text-secondary);
+        border: 1px solid var(--border);
+        background: transparent;
+    }
+
+    .btn-ghost:hover {
+        background: var(--bg-secondary);
+    }
+
+    .input-field {
+        @apply w-full px-4 py-2.5 rounded-xl text-sm font-sans outline-none transition-all duration-200;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+    }
+
+    .input-field:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-light);
+    }
+
+    .input-field::placeholder {
+        color: var(--text-muted);
+    }
+
+    .label {
+        @apply block text-xs font-sans font-medium mb-1.5;
+        color: var(--text-secondary);
+    }
+
+    .skeleton {
+        border-radius: 8px;
+        background: linear-gradient(90deg, var(--border) 25%, var(--bg-secondary) 50%, var(--border) 75%);
+        background-size: 400px 100%;
+        animation: shimmer 1.8s infinite;
+    }
+
+    .page-title {
+        @apply font-display text-3xl font-bold;
+        color: var(--text-primary);
+    }
+
+    .section-title {
+        @apply font-display text-xl font-semibold;
+        color: var(--text-primary);
+    }
+
+    .tag {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-sans font-medium;
+        background: var(--accent-light);
+        color: var(--accent);
+    }
+}
+
+/* Reader font sizes */
+.reader-content {
+    line-height: 1.8;
+}
+
+.reader-content p {
+    margin-bottom: 1.2em;
+}
+
+.reader-content h1,
+.reader-content h2,
+.reader-content h3 {
+    font-family: 'Playfair Display', serif;
+    margin: 1.5em 0 0.5em;
+}
+
+/* Hindi font support */
+.lang-hi {
+    font-family: 'Noto Serif Devanagari', serif;
+    line-height: 2;
+}
+
+/* EPUB viewer */
+#epub-viewer {
+    width: 100%;
+    height: 100%;
+}
+
+#epub-viewer iframe {
+    border: none !important;
+}
+
+/* PDF canvas */
+.pdf-page-canvas {
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Highlight colors */
+.highlight-yellow {
+    background: rgba(255, 230, 0, 0.4);
+    border-radius: 2px;
+}
+
+.highlight-green {
+    background: rgba(74, 200, 100, 0.35);
+    border-radius: 2px;
+}
+
+.highlight-blue {
+    background: rgba(50, 150, 255, 0.3);
+    border-radius: 2px;
+}
+
+.highlight-pink {
+    background: rgba(255, 100, 150, 0.35);
+    border-radius: 2px;
+}
+
+.highlight-orange {
+    background: rgba(255, 160, 50, 0.4);
+    border-radius: 2px;
+}
